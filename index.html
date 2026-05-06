@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stella — чёрно-красная эстетика</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url('images/фон.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-color: #0a0a0c;
+      font-family: 'Georgia', 'Times New Roman', 'Book Antiqua', serif;
+      min-height: 100vh;
+      color: #ece4e4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 0;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    :root {
+      --bg-card: rgba(18, 15, 18, 0.85);
+      --border-light: #2a1f1f;
+      --text-primary: #f0e6e6;
+      --text-secondary: #b6a0a0;
+      --accent-red: #a12222;
+      --accent-dark-red: #7a1a1a;
+      --accent-glow: rgba(190, 40, 40, 0.55);
+      --pure-white: #faf5f5;
+      --pure-black: #0c0b0b;
+    }
+
+    .page-container {
+      max-width: 950px;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.55);
+      padding: 1.5rem 2.5rem;
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(110, 30, 30, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-radius: 1.8rem;
+      backdrop-filter: blur(4px);
+      animation: containerGlow 1.2s ease-out;
+      min-height: 80vh;
+    }
+
+    @keyframes containerGlow {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(100, 30, 30, 0.8);
+      padding-bottom: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .logo h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f0dddd;
+      line-height: 1.1;
+      transition: text-shadow 0.3s ease, transform 0.2s;
+      display: inline-block;
+    }
+
+    .logo h1:hover {
+      text-shadow: 0 0 8px rgba(200, 70, 70, 0.7);
+      transform: scale(1.01);
+    }
+
+    .logo .accent-dot {
+      color: #c54545;
+      font-size: 2.8rem;
+      transition: color 0.2s;
+    }
+
+    .logo .sub {
+      font-size: 0.9rem;
+      color: #b69b9b;
+      margin-top: 0.1rem;
+      font-style: italic;
+      letter-spacing: 0.4px;
+      opacity: 0.9;
+    }
+
+    .author-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: rgba(25, 18, 18, 0.7);
+      padding: 0.5rem 1.3rem;
+      border-radius: 2.5rem;
+      color: #e7cfcf;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid #621e1e;
+      transition: all 0.25s ease;
+    }
+
+    .author-badge:hover {
+      border-color: #bc5a5a;
+      background: rgba(45, 25, 25, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .welcome-banner {
+      background-color: rgba(20, 12, 12, 0.8);
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border: 1px solid #a33b3b;
+      transition: all 0.25s ease;
+      animation: gentleAppear 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .welcome-banner:hover {
+      border-color: #dd6b6b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      transform: translateY(-3px);
+      background: rgba(30, 18, 18, 0.9);
+    }
+
+    @keyframes gentleAppear {
+      0% {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .welcome-text h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f0dddd;
+    }
+
+    .welcome-text p {
+      color: #e09f9f;
+      margin-top: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      background-color: rgba(28, 18, 18, 0.7);
+      border-radius: 2.5rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(100, 40, 40, 0.8);
+    }
+
+    .filter-label {
+      color: #c49797;
+      margin-right: 0.2rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-btn {
+      background: rgba(30, 20, 20, 0.6);
+      color: #e2c9c9;
+      padding: 0.35rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      font-weight: 500;
+      border: none;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .filter-btn.active {
+      background: rgba(160, 40, 40, 0.85);
+      color: #fff8f8;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(230, 160, 160, 0.6);
+      transform: scale(1.02);
+    }
+
+    .filter-btn:hover:not(.active) {
+      background: rgba(110, 45, 45, 0.75);
+      color: #fff3f3;
+      transform: translateY(-2px);
+    }
+
+    .filter-btn:active {
+      transform: scale(0.96);
+    }
+
+    .fanfic-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 0.3rem 0 0.3rem;
+      flex: 1;
+    }
+
+    .empty-state {
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 1.2rem;
+      padding: 2.5rem 1.6rem;
+      text-align: center;
+      border: 1px solid rgba(90, 35, 35, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    .empty-state:hover {
+      border-color: #bc5a5a;
+      background-color: rgba(25, 18, 18, 0.95);
+      transform: translateY(-3px);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .empty-state .empty-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #f0dddd;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state .empty-desc {
+      color: #dcb6b6;
+      font-size: 0.95rem;
+    }
+
+    /* Стили для секции "Обо мне" в чёрно-красном */
+    .about-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex: 1;
+      animation: gentleAppear 0.6s ease-out;
+    }
+
+    .about-image-strip {
+      width: 100%;
+      height: auto;
+      border-radius: 0.8rem;
+      object-fit: cover;
+      aspect-ratio: 10 / 1;
+      border: 1px solid #851f1f;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s ease;
+      opacity: 0.9;
+    }
+
+    .about-image-strip:hover {
+      border-color: #c76161;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 12px rgba(190, 60, 60, 0.3);
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    .about-card {
+      background-color: rgba(10, 8, 8, 0.85);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      border: 1px solid #aa3e3e;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: all 0.3s ease;
+      animation: cardFloatIn 0.5s ease-out 0.15s forwards;
+      opacity: 0;
+    }
+
+    @keyframes cardFloatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .about-card:hover {
+      border-color: #da6e6e;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 18px rgba(200, 70, 70, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border-bottom: 1px solid #8f3a3a;
+      padding-bottom: 1rem;
+    }
+
+    .about-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #cb6b6b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      background-color: #271a1a;
+    }
+
+    .about-avatar-placeholder {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #902a2a, #571717);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 2px solid #cb6b6b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      color: #f0dddd;
+      font-weight: bold;
+    }
+
+    .about-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #f0dddd;
+      letter-spacing: 0.5px;
+    }
+
+    .about-role {
+      font-size: 0.9rem;
+      color: #dc9f9f;
+      font-style: italic;
+      margin-top: 0.1rem;
+    }
+
+    .about-content {
+      color: #e5cfcf;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .about-content p {
+      margin-bottom: 0.8rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .stat-btn {
+      background: rgba(70, 30, 30, 0.6);
+      padding: 0.6rem 1.2rem;
+      border-radius: 1.5rem;
+      border: 1px solid #ad4b4b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      color: #f3e4e4;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      user-select: none;
+      position: relative;
+    }
+
+    .stat-btn:hover {
+      background: rgba(130, 55, 55, 0.85);
+      border-color: #e38b8b;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .stat-btn:active {
+      transform: scale(0.95);
+      background: rgba(160, 60, 60, 0.9);
+    }
+
+    .stat-btn.active-stat {
+      background: rgba(170, 50, 50, 0.9);
+      border-color: #f5bcbc;
+      box-shadow: 0 0 12px rgba(220, 80, 80, 0.6);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #e2b1b1;
+      display: block;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: #f7e3e3;
+      font-size: 0.95rem;
+    }
+
+    .stat-detail-panel {
+      background: rgba(25, 15, 15, 0.9);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid #ca5e5e;
+      margin-top: 0.5rem;
+      animation: slideDown 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      color: #f2e2e2;
+      line-height: 1.6;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .stat-detail-panel:hover {
+      border-color: #eab3b3;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(190, 70, 70, 0.3);
+    }
+
+    @keyframes slideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+        max-height: 0;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 300px;
+      }
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #906e6e;
+      font-size: 0.8rem;
+      margin-top: 0.8rem;
+      border-top: 1px solid #441e1e;
+      padding-top: 1.2rem;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .footer-note:hover {
+      color: #cfa2a2;
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(220, 130, 130, 0.5);
+      transform: scale(0);
+      animation: rippleEffect 0.5s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleEffect {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .page-container {
+        padding: 1.2rem;
+      }
+      .fic-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+      }
+      .fic-title {
+        font-size: 1.3rem;
+      }
+      .filter-btn {
+        padding: 0.25rem 0.9rem;
+        font-size: 0.75rem;
+      }
+      .about-card {
+        padding: 1.2rem;
+      }
+      .about-name {
+        font-size: 1.4rem;
+      }
+      .about-stats {
+        gap: 0.6rem;
+      }
+      .stat-btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-container">
+  <header class="site-header">
+    <div class="logo">
+      <h1>STELLA<span class="accent-dot">.</span></h1>
+      <div class="sub">чёрный вдох, красный отсвет</div>
+    </div>
+    <div class="author-badge">
+      — <span>Мефисто</span>
+    </div>
+  </header>
+
+  <div class="welcome-banner" id="welcomeBanner">
+    <div class="welcome-text">
+      <h2>добро пожаловать</h2>
+      <p>Меня зовут Стелла, но обычно меня не зовут, поэтому я появляюсь сама.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">навигация</span>
+    <div class="filter-btn active" data-filter="obomne">обо мне</div>
+    <div class="filter-btn" data-filter="all">все посты</div>
+  </div>
+
+  <div class="fanfic-grid" id="fanficGrid"></div>
+
+  <div class="footer-note" id="footerNote">
+    ✦ атмосфера такая, какую захочу я  |  texts by Mephisto ✦
+  </div>
+</div>
+
+<script>
+    // БИБЛИОТЕКА ПОСТОВ (пока пустая — статьи появятся позже)
+    const library = [];
+
+    const aboutInfo = {
+      name: "Стелла",
+      role: "псевдоним — Мефисто Фэ Фауст.",
+      avatar: "images/avatar.jpg", 
+      content: `
+        <p>Я Мефисто — создатель сайта и автор всех работ, которые Вы здесь видите.</p>
+        <p>Пишу обо всём, что придёт в голову. От обычных статей до фанфиков в багровых тонах.</p>
+        <p>Также увлекаюсь юридической тематикой — отсюда статьи про УК РФ и прочие серьёзные вещи.</p>
+        <p>Особенно люблю делать разговорники и прожигать чёрно-красную эстетику.</p>
+        <p>P.S. Этот сайт я собрал сам, возможны баги и странные анимации — они часть стиля.</p>
+      `,
+      stats: [
+        { 
+          label: "мой..", 
+          value: "MBTI", 
+          detail: "INTJ — архитектор. Аналитик, стратег, интроверт." 
+        },
+        { 
+          label: "мой..", 
+          value: "любимый аниме сериал", 
+          detail: "синий экзорцист." 
+        }
+      ],
+      images: {
+        top: "images/about_top.jpg",
+        bottom: "images/about_bottom.jpg"
+      }
+    };
+
+    const grid = document.getElementById('fanficGrid');
+    const welcomeBanner = document.getElementById('welcomeBanner');
+    const footerNote = document.getElementById('footerNote');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function addRippleEffect(event, element) {
+      const rect = element.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripple.classList.add('click-ripple');
+      ripple.style.position = 'absolute';
+      element.style.position = 'relative';
+      element.style.overflow = 'hidden';
+      element.appendChild(ripple);
+      setTimeout(() => {
+        ripple.remove();
+        element.style.overflow = '';
+      }, 500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.textContent = message;
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.backgroundColor = '#1b1010';
+      toast.style.color = '#f3dfdf';
+      toast.style.padding = '0.6rem 1.4rem';
+      toast.style.borderRadius = '40px';
+      toast.style.fontSize = '0.85rem';
+      toast.style.zIndex = '999';
+      toast.style.border = '1px solid #af4c4c';
+      toast.style.fontWeight = '500';
+      toast.style.backdropFilter = 'blur(4px)';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Функция для создания пустого состояния (когда нет постов)
+    function createEmptyState() {
+      const emptyDiv = document.createElement('div');
+      emptyDiv.className = 'empty-state';
+      emptyDiv.style.animation = 'cardFloatIn 0.45s ease-out forwards';
+      emptyDiv.style.opacity = '0';
+      emptyDiv.innerHTML = `
+        <div class="empty-icon">🜂</div>
+        <div class="empty-title">ещё ничего нет</div>
+        <div class="empty-desc">скоро здесь появятся первые записи</div>
+      `;
+      return emptyDiv;
+    }
+
+    function createAboutSection() {
+      const container = document.createElement('div');
+      container.className = 'about-container';
+
+      const topImg = document.createElement('img');
+      topImg.className = 'about-image-strip';
+      topImg.src = aboutInfo.images.top;
+      topImg.alt = 'декор красный';
+      topImg.onerror = function() { this.style.display = 'none'; };
+
+      const aboutCard = document.createElement('div');
+      aboutCard.className = 'about-card';
+
+      const avatarHTML = aboutInfo.avatar 
+        ? `<img src="${aboutInfo.avatar}" alt="аватар" class="about-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+        : '';
+      const avatarPlaceholder = aboutInfo.avatar 
+        ? `<div class="about-avatar-placeholder" style="display:none;">${aboutInfo.name.charAt(0)}</div>`
+        : `<div class="about-avatar-placeholder">${aboutInfo.name.charAt(0)}</div>`;
+
+      const statsHTML = aboutInfo.stats.map((stat, index) => `
+        <div class="stat-btn" data-stat-index="${index}">
+          <div>
+            <span class="stat-label">${stat.label}</span>
+            <span class="stat-value">${stat.value}</span>
+          </div>
+        </div>
+      `).join('');
+
+      aboutCard.innerHTML = `
+        <div class="about-header">
+          ${avatarHTML}
+          ${avatarPlaceholder}
+          <div>
+            <div class="about-name">${aboutInfo.name}</div>
+            <div class="about-role">${aboutInfo.role}</div>
+          </div>
+        </div>
+        <div class="about-content">
+          ${aboutInfo.content}
+        </div>
+        <div class="about-stats" id="aboutStatsContainer">
+          ${statsHTML}
+        </div>
+        <div id="statDetailPanel" style="display: none;"></div>
+      `;
+
+      const bottomImg = document.createElement('img');
+      bottomImg.className = 'about-image-strip';
+      bottomImg.src = aboutInfo.images.bottom;
+      bottomImg.alt = 'декор снизу';
+      bottomImg.onerror = function() { this.style.display = 'none'; };
+
+      container.appendChild(topImg);
+      container.appendChild(aboutCard);
+      container.appendChild(bottomImg);
+
+      setTimeout(() => {
+        const statButtons = aboutCard.querySelectorAll('.stat-btn');
+        const detailPanel = aboutCard.querySelector('#statDetailPanel');
+        statButtons.forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const index = parseInt(this.dataset.statIndex);
+            const stat = aboutInfo.stats[index];
+            statButtons.forEach(b => b.classList.remove('active-stat'));
+            if (detailPanel.style.display === 'block' && detailPanel.dataset.activeIndex == index) {
+              detailPanel.style.display = 'none';
+              detailPanel.dataset.activeIndex = '';
+              return;
+            }
+            this.classList.add('active-stat');
+            detailPanel.innerHTML = `<div class="stat-detail-panel">${stat.detail}</div>`;
+            detailPanel.style.display = 'block';
+            detailPanel.dataset.activeIndex = index;
+            const panelContent = detailPanel.querySelector('.stat-detail-panel');
+            if (panelContent) {
+              panelContent.style.animation = 'none';
+              panelContent.offsetHeight;
+              panelContent.style.animation = 'slideDown 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+            }
+          });
+        });
+      }, 100);
+      return container;
+    }
+
+    function renderCards(filter = 'obomne') {
+      if (filter === 'obomne') {
+        welcomeBanner.style.display = 'none';
+        footerNote.style.display = 'none';
+      } else {
+        welcomeBanner.style.display = '';
+        footerNote.style.display = '';
+      }
+
+      const old = document.querySelectorAll('.fic-card, .about-container, .empty-state');
+      if (old.length) {
+        grid.style.transition = 'opacity 0.12s';
+        grid.style.opacity = '0.5';
+        setTimeout(() => {
+          grid.innerHTML = '';
+          grid.style.opacity = '1';
+          grid.style.transition = '';
+          insertContent(filter);
+        }, 130);
+      } else {
+        grid.innerHTML = '';
+        insertContent(filter);
+      }
+    }
+
+    function insertContent(filter) {
+      if (filter === 'obomne') {
+        grid.appendChild(createAboutSection());
+        return;
+      }
+      
+      // Для раздела "все посты" — проверяем, есть ли посты
+      if (filter === 'all') {
+        if (library.length === 0) {
+          // Показываем красивое пустое состояние
+          grid.appendChild(createEmptyState());
+        } else {
+          library.forEach((fic, idx) => {
+            // здесь будет создание карточек, когда появятся посты
+          });
+        }
+      }
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        this.style.transform = 'scale(0.96)';
+        setTimeout(() => { if(this) this.style.transform = ''; }, 120);
+        filterButtons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        renderCards(filter);
+      });
+    });
+
+    // Запускаем с разделом "обо мне"
+    renderCards('obomne');
+
+    // маленький тост приветствия
+    const welcomeToast = document.createElement('div');
+    welcomeToast.innerText = '⚔️ багровые страницы открыты ⚔️';
+    welcomeToast.style.position = 'fixed';
+    welcomeToast.style.bottom = '30px';
+    welcomeToast.style.right = '20px';
+    welcomeToast.style.backgroundColor = 'rgba(20, 10, 10, 0.9)';
+    welcomeToast.style.padding = '0.4rem 1rem';
+    welcomeToast.style.borderRadius = '50px';
+    welcomeToast.style.fontSize = '0.8rem';
+    welcomeToast.style.border = '1px solid #a14040';
+    welcomeToast.style.color = '#ffd9d9';
+    welcomeToast.style.zIndex = '999';
+    welcomeToast.style.opacity = '0';
+    welcomeToast.style.transition = 'opacity 0.4s ease';
+    document.body.appendChild(welcomeToast);
+    setTimeout(() => {
+      welcomeToast.style.opacity = '1';
+      setTimeout(() => {
+        welcomeToast.style.opacity = '0';
+        setTimeout(() => welcomeToast.remove(), 500);
+      }, 2200);
+    }, 200);
+</script>
+</body>
+</html>
